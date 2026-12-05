@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документы клуба «Темп»</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-blue: #0a2540; --accent-orange: #f97316; --bg-light: #f8fafc; --text-dark: #1e293b; --font-heading: 'Montserrat', sans-serif; --font-body: 'Roboto', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; padding-top: 80px; }
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--primary-blue); z-index: 1000; padding: 15px 0; }
+        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 28px; font-weight: 900; color: white; text-decoration: none; display: flex; align-items: center; font-style: italic; }
+        .logo i { color: #38bdf8; margin-right: 10px; }
+        .logo span { color: var(--accent-orange); }
+        .back-btn { color: white; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 8px; transition: color 0.3s; }
+        .back-btn:hover { color: var(--accent-orange); }
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        h1 { font-family: var(--font-heading); font-size: 36px; color: var(--primary-blue); margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #64748b; margin-bottom: 40px; }
+        .docs-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .doc-card { background: white; padding: 25px 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: inherit; transition: transform 0.3s, box-shadow 0.3s; border-left: 5px solid var(--accent-orange); }
+        .doc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .doc-info { display: flex; align-items: center; gap: 20px; }
+        .doc-icon { width: 50px; height: 50px; background: rgba(249, 115, 22, 0.1); color: var(--accent-orange); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .doc-text h3 { font-family: var(--font-heading); font-size: 18px; color: var(--primary-blue); margin-bottom: 5px; }
+        .doc-text p { font-size: 14px; color: #64748b; }
+        .doc-action { color: var(--primary-blue); font-size: 20px; opacity: 0.5; transition: opacity 0.3s; }
+        .doc-card:hover .doc-action { opacity: 1; color: var(--accent-orange); }
+        @media (max-width: 600px) { .doc-card { flex-direction: column; align-items: flex-start; gap: 15px; } .doc-action { display: none; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo"><i class="fa-solid fa-stopwatch"></i> ТЕМ<span>П</span></a>
+            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> На главную</a>
+        </div>
+    </header>
+    <div class="container">
+        <h1>Юридические документы</h1>
+        <p class="subtitle">Здесь вы можете ознакомиться с условиями оказания услуг и правилами клуба «Темп».</p>
+        <div class="docs-grid">
+            <a href="offer.pdf" target="_blank" class="doc-card">
+                <div class="doc-info">
+                    <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="doc-text"><h3>Публичная оферта</h3><p>Договор возмездного оказания физкультурно-оздоровительных услуг</p></div>
+                </div><i class="fa-solid fa-download doc-action"></i>
+            </a>
+            <a href="rules.pdf" target="_blank" class="doc-card">
+                <div class="doc-info">
+                    <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="doc-text"><h3>Правила оказания услуг</h3><p>Постановление Правительства РФ от 30.01.2023 № 129</p></div>
+                </div><i class="fa-solid fa-download doc-action"></i>
+            </a>
+            <a href="polozhenie.pdf" target="_blank" class="doc-card">
+                <div class="doc-info">
+                    <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="doc-text"><h3>Положение о клубе</h3><p>Внутренние правила, расписание и структура клуба «Темп»</p></div>
+                </div><i class="fa-solid fa-download doc-action"></i>
+            </a>
+            <a href="dogovor.pdf" target="_blank" class="doc-card">
+                <div class="doc-info">
+                    <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="doc-text"><h3>Договор и приложения</h3><p>Форма договора, анкета здоровья, согласия на ПДн и фото/видео</p></div>
+                </div><i class="fa-solid fa-download doc-action"></i>
+            </a>
+            <a href="privacy.html" target="_blank" class="doc-card">
+                <div class="doc-info">
+                    <div class="doc-icon" style="background: rgba(10, 37, 64, 0.1); color: var(--primary-blue);"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="doc-text"><h3>Политика конфиденциальности</h3><p>Информация об обработке персональных данных</p></div>
+                </div><i class="fa-solid fa-arrow-up-right-from-square doc-action"></i>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

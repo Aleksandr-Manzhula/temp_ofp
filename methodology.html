@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методика тренировок | Клуб «Темп»</title>
+    <meta name="description" content="Авторская ситуационно-игровая методика обучения детей. Узнайте, как проходят занятия в детском клубе ОФП «Темп» в Мурино.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-blue: #0a2540; --secondary-blue: #1a4a7a; --accent-orange: #f97316; --accent-orange-hover: #ea580c; --light-cyan: #38bdf8; --bg-light: #f8fafc; --text-dark: #1e293b; --text-light: #f1f5f9; --font-heading: 'Montserrat', sans-serif; --font-body: 'Roboto', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 800; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Шапка */
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(10, 37, 64, 0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 15px 0; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-size: 28px; font-weight: 900; color: white; display: flex; align-items: center; font-style: italic; letter-spacing: 2px; }
+        .logo i { color: var(--light-cyan); font-size: 24px; margin-right: 10px; }
+        .logo span { color: var(--accent-orange); }
+        nav ul { display: flex; gap: 25px; }
+        nav a { color: var(--text-light); font-weight: 500; transition: color 0.3s; font-size: 15px; }
+        nav a:hover, nav a.active { color: var(--accent-orange); }
+        .header-phone { color: white; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+        .header-phone i { color: var(--accent-orange); }
+        .mobile-menu-btn { display: none; font-size: 24px; color: white; cursor: pointer; background: none; border: none; }
+
+        /* Заголовок */
+        .page-hero { background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); padding: 160px 0 80px; text-align: center; position: relative; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; top: -50%; left: -20%; width: 60%; height: 200%; background: var(--accent-orange); opacity: 0.1; transform: rotate(30deg); z-index: 0; }
+        .page-hero .container { position: relative; z-index: 1; }
+        .page-hero h1 { color: white; font-size: 48px; text-transform: uppercase; margin-bottom: 20px; }
+        .page-hero p { color: var(--text-light); font-size: 20px; max-width: 700px; margin: 0 auto; }
+
+        /* Контент */
+        section { padding: 80px 0; }
+        .method-block { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 80px; }
+        .method-block:nth-child(even) .method-text { order: 2; }
+        .method-block:nth-child(even) .method-image { order: 1; }
+        .method-text h2 { font-size: 28px; color: var(--primary-blue); margin-bottom: 20px; }
+        .method-text p { font-size: 18px; color: #475569; margin-bottom: 15px; }
+        .method-text ul { margin-top: 20px; }
+        .method-text li { display: flex; gap: 15px; margin-bottom: 15px; font-size: 16px; color: #475569; }
+        .method-text li i { color: var(--accent-orange); font-size: 20px; margin-top: 2px; }
+        .method-image img { width: 100%; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .lesson-structure { background: white; border-radius: 30px; padding: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 50px; }
+        .lesson-structure h3 { text-align: center; font-size: 28px; color: var(--primary-blue); margin-bottom: 40px; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .step-card { text-align: center; padding: 20px; }
+        .step-number { width: 60px; height: 60px; background: var(--accent-orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; font-family: var(--font-heading); margin: 0 auto 20px; }
+        .step-card h4 { font-size: 20px; color: var(--primary-blue); margin-bottom: 10px; }
+        .step-card p { font-size: 15px; color: #64748b; }
+
+        .cta-section { background: var(--primary-blue); text-align: center; padding: 80px 0; border-top: 5px solid var(--accent-orange); }
+        .cta-section h2 { color: white; font-size: 36px; margin-bottom: 20px; }
+        .cta-section p { color: var(--text-light); font-size: 18px; margin-bottom: 30px; }
+        .btn { display: inline-block; padding: 15px 40px; border-radius: 50px; font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; border: none; text-align: center; }
+        .btn-primary { background-color: var(--accent-orange); color: white; box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4); }
+        .btn-primary:hover { background-color: var(--accent-orange-hover); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(249, 115, 22, 0.6); }
+
+        footer { background: var(--primary-blue); color: white; padding: 30px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
+        footer p { margin: 5px 0; font-size: 14px; opacity: 0.8; }
+
+        @media (max-width: 992px) {
+            .method-block { grid-template-columns: 1fr; gap: 30px; }
+            .method-block:nth-child(even) .method-text { order: 1; }
+            .method-block:nth-child(even) .method-image { order: 2; }
+            nav { display: none; } .mobile-menu-btn { display: block; } .header-phone { display: none; }
+        }
+        @media (max-width: 768px) { .page-hero h1 { font-size: 32px; } .lesson-structure { padding: 30px 20px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><i class="fa-solid fa-stopwatch"></i> ТЕМ<span>П</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html#why-ofp">Зачем ОФП?</a></li>
+                    <li><a href="methodology.html" class="active">Методика</a></li>
+                    <li><a href="index.html#facility">Наш зал</a></li>
+                    <li><a href="index.html#coach">Тренер</a></li>
+                    <li><a href="index.html#pricing">Цены</a></li>
+                    <li><a href="index.html#contact">Контакты</a></li>
+                    <li><a href="documents.html">Документы</a></li>
+                </ul>
+            </nav>
+            <div class="header-phone"><i class="fa-solid fa-phone"></i><a href="tel:+79216793200">+7 (921) 679-32-00</a></div>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Авторская методика</h1>
+            <p>Не просто тренировки, а научно обоснованный подход к физическому развитию вашего ребенка.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="method-block">
+                <div class="method-text">
+                    <h2>Что такое ситуационно-игровая методика?</h2>
+                    <p>В основе моей работы лежит научное исследование (я готовлюсь к защите кандидатской диссертации в СПБНИИФК). Суть методики в том, что дети осваивают физические навыки не через скучные повторения, а через решение <strong>ситуационных задач</strong> в игре.</p>
+                    <p>Это значит, что во время эстафет и подвижных игр тренер создает условия, где ребенок должен сам сообразить, как лучше прыгнуть, увернуться или применить силу. Так развивается не только тело, но и мозг, и координация.</p>
+                </div>
+                <div class="method-image"><img src="method-1.jpg" alt="Игровой формат тренировок"></div>
+            </div>
+
+            <div class="method-block">
+                <div class="method-text">
+                    <h2>Комплексное развитие всех качеств</h2>
+                    <p>ОФП — это фундамент. На занятиях мы гармонично развиваем:</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check-circle"></i> <div><strong>Скорость и ловкость:</strong> через челночный бег, эстафеты и игры с мячом.</div></li>
+                        <li><i class="fa-solid fa-check-circle"></i> <div><strong>Силу и выносливость:</strong> упражнения с собственным весом, полосы препятствий.</div></li>
+                        <li><i class="fa-solid fa-check-circle"></i> <div><strong>Гибкость и координацию:</strong> нейрогимнастика, растяжка, упражнения на баланс.</div></li>
+                    </ul>
+                    <p style="margin-top: 15px;">Особое внимание уделяем укреплению мышц туловища и формированию правильной осанки — это база для здорового будущего.</p>
+                </div>
+                <div class="method-image"><img src="method-2.jpg" alt="Развитие физических качеств"></div>
+            </div>
+
+            <div class="lesson-structure">
+                <h3>Как проходит занятие (45 минут)</h3>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Разминка (10 мин)</h4>
+                        <p>Подвижная игра для разогрева суставов и мышц, настрой на тренировку.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Основная часть (25 мин)</h4>
+                        <p>Полоса препятствий, эстафеты, упражнения на силу и ловкость в игровом формате.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Заминка (10 мин)</h4>
+                        <p>Дыхательные упражнения, растяжка и спокойная игра на внимание.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Хотите чтобы ребёнок попробовал?</h2>
+            <p>Запишитесь на первое пробное занятие. Приходите познакомиться с тренером.</p>
+            <a href="index.html#contact" class="btn btn-primary">Записаться</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2027 Детский клуб ОФП «Темп». Мурино.</p>
+            <p>Тренер: Манжула Александр Сергеевич</p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        mobileBtn.addEventListener('click', () => {
+            if (nav.style.display === 'block') { nav.style.display = 'none'; }
+            else {
+                nav.style.display = 'block'; nav.style.position = 'absolute'; nav.style.top = '70px';
+                nav.style.left = '0'; nav.style.width = '100%'; nav.style.backgroundColor = 'var(--primary-blue)';
+                nav.style.padding = '20px'; nav.style.textAlign = 'center';
+                const ul = nav.querySelector('ul'); ul.style.flexDirection = 'column'; ul.style.gap = '15px';
+            }
+        });
+    </script>
+</body>
+</html>
